@@ -1,0 +1,9 @@
+/Users/cernoztan/2048-2023400288-2023400216/build/CMakeFiles/2048.dir
+/Users/cernoztan/2048-2023400288-2023400216/build/CMakeFiles/edit_cache.dir
+/Users/cernoztan/2048-2023400288-2023400216/build/CMakeFiles/rebuild_cache.dir
+/Users/cernoztan/2048-2023400288-2023400216/build/CMakeFiles/list_install_components.dir
+/Users/cernoztan/2048-2023400288-2023400216/build/CMakeFiles/install.dir
+/Users/cernoztan/2048-2023400288-2023400216/build/CMakeFiles/install/local.dir
+/Users/cernoztan/2048-2023400288-2023400216/build/CMakeFiles/install/strip.dir
+/Users/cernoztan/2048-2023400288-2023400216/build/CMakeFiles/2048_autogen_timestamp_deps.dir
+/Users/cernoztan/2048-2023400288-2023400216/build/CMakeFiles/2048_autogen.dir

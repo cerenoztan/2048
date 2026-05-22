@@ -1,0 +1,25 @@
+{
+  "configurations": [
+    {
+      "name": "Mac",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "/Users/cernoztan/Qt/6.11.1/macos/include",
+        "/Users/cernoztan/Qt/6.11.1/macos/lib/QtWidgets.framework/Headers",
+        "/Users/cernoztan/Qt/6.11.1/macos/lib/QtCore.framework/Headers",
+        "/Users/cernoztan/Qt/6.11.1/macos/lib/QtGui.framework/Headers"
+      ],
+      "macFrameworkPath": [
+        "/System/Library/Frameworks",
+        "/Library/Frameworks",
+        "/Users/cernoztan/Qt/6.11.1/macos/lib"
+      ],
+      "defines": [],
+      "compilerPath": "/usr/bin/clang",
+      "cStandard": "c17",
+      "cppStandard": "c++17",
+      "intelliSenseMode": "macos-clang-arm64"
+    }
+  ],
+  "version": 4
+}
