@@ -1,5 +1,6 @@
 #include "mainwindow.h"
-
+#include <QVector>
+#include <cstdlib>
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QKeyEvent>
@@ -9,6 +10,9 @@
 #include <QVBoxLayout>
 #include <QFont>
 #include <QWidget>
+#include <QMessageBox>
+
+
 
 QString getTileColor(int value)
 {
@@ -28,13 +32,20 @@ QString getTileColor(int value)
     return "#3c3a32";
 }
 
-MainWindow::MainWindow(QWidget *parent)
-    : QWidget(parent)
-{
+MainWindow::MainWindow(QWidget *parent): QWidget(parent){
+
     setWindowTitle("2048");
     resize(430, 560);
 
     setStyleSheet("background-color: #faf8ef;");
+
+    gameEnded = false;
+    hardMode = false;
+
+    hardTimer = new QTimer(this);
+    hardTimer->setInterval(5000);
+
+    connect(hardTimer, &QTimer::timeout, this, &MainWindow::makeRandomMove);
 
     auto *mainLayout = new QVBoxLayout(this);
     mainLayout->setContentsMargins(30, 25, 30, 25);
@@ -51,7 +62,7 @@ MainWindow::MainWindow(QWidget *parent)
     titleLabel->setFont(titleFont);
     titleLabel->setStyleSheet("color: #776e65;");
 
-    auto *scoreLabel = new QLabel("SCORE\n0", this);
+    scoreLabel = new QLabel("SCORE\n0", this);
     scoreLabel->setAlignment(Qt::AlignCenter);
     scoreLabel->setFixedSize(70, 50);
     scoreLabel->setStyleSheet(
@@ -61,7 +72,7 @@ MainWindow::MainWindow(QWidget *parent)
         "font-weight: bold;"
     );
 
-    auto *bestLabel = new QLabel("BEST\n0", this);
+    bestLabel = new QLabel("BEST\n0", this);
     bestLabel->setAlignment(Qt::AlignCenter);
     bestLabel->setFixedSize(70, 50);
     bestLabel->setStyleSheet(
@@ -106,6 +117,40 @@ MainWindow::MainWindow(QWidget *parent)
 
     mainLayout->addLayout(controlLayout);
 
+    //restart makes a fresh board
+    connect(restartButton, &QPushButton::clicked, this, [this]() {
+        gameBoard.reset();
+        gameEnded = false;
+        updateBoardDisplay();
+        restartTimer();
+    });
+
+    //undo goes back one move
+    connect(undoButton, &QPushButton::clicked, this, [this]() {
+        if (gameBoard.undo())
+        {
+            updateBoardDisplay();
+        }
+    });
+
+    connect(hardButton, &QPushButton::clicked, this, [this]() {
+        hardMode = true;
+        gameEnded = false;
+        restartTimer();
+    });
+
+    connect(normalButton, &QPushButton::clicked, this, [this]() {
+        hardMode = false;
+        hardTimer->stop();
+    });
+
+    connect(unlimitedButton, &QPushButton::clicked, this, [this]() {
+        hardMode = false;
+        hardTimer->stop();
+    });
+
+
+
     QString buttonStyle =
         "QPushButton {"
         "background-color: #8f7a66;"
@@ -137,6 +182,7 @@ MainWindow::MainWindow(QWidget *parent)
     cellFont.setPointSize(24);
     cellFont.setBold(true);
 
+    //builds the 4 by 4 tile grid
     for (int row = 0; row < 4; row++)
     {
         for (int col = 0; col < 4; col++)
@@ -163,6 +209,7 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
 {
     bool moved = false;
 
+    //arrow keys and wasd use the same moves
     if (event->key() == Qt::Key_Left || event->key() == Qt::Key_A)
     {
         moved = gameBoard.moveLeft();
@@ -171,15 +218,57 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
     {
         moved = gameBoard.moveRight();
     }
+    else if (event->key() == Qt::Key_Up || event->key() == Qt::Key_W)
+    {
+        moved = gameBoard.moveUp();
+    }
+    else if (event->key() == Qt::Key_Down || event->key() == Qt::Key_S)
+    {
+        moved = gameBoard.moveDown();
+    }
 
+    if (event->key() == Qt::Key_R)
+    {
+        gameBoard.reset();
+        gameEnded = false;
+        updateBoardDisplay();
+        return;
+    }
+
+    if (gameEnded)
+    {
+        return;
+    }
+
+    if (event->key() == Qt::Key_U)
+    {
+        if (gameBoard.undo())
+        {
+            updateBoardDisplay();
+        }
+
+        return;
+    }
+
+    //show game result only after a real move
     if (moved)
     {
         updateBoardDisplay();
+        checkGameState();
+        restartTimer();
     }
 }
 
+
+
+
+
+
 void MainWindow::updateBoardDisplay()
 {
+    scoreLabel->setText("SCORE\n" + QString::number(gameBoard.getScore()));
+    bestLabel->setText("BEST\n" + QString::number(gameBoard.getBestScore()));
+
     for (int row = 0; row < 4; row++)
     {
         for (int col = 0; col < 4; col++)
@@ -188,6 +277,7 @@ void MainWindow::updateBoardDisplay()
 
             if (value == 0)
             {
+                //empty cells stay blank
                 cells[row][col]->setText("");
             }
             else
@@ -197,11 +287,91 @@ void MainWindow::updateBoardDisplay()
 
             QString textColor = value <= 4 ? "#776e65" : "#f9f6f2";
 
+            //small values need dark text for contrast
             cells[row][col]->setStyleSheet(
                 "background-color: " + getTileColor(value) + ";"
                 "border-radius: 6px;"
                 "color: " + textColor + ";"
             );
+
+ 
         }
+    }
+}
+
+void MainWindow::makeRandomMove()
+{
+    if (!hardMode || gameEnded)
+    {
+        return;
+    }
+
+    QVector<int> possibleMoves;
+
+    GameBoard testLeft = gameBoard;
+    if (testLeft.moveLeft()) possibleMoves.append(0);
+
+    GameBoard testRight = gameBoard;
+    if (testRight.moveRight()) possibleMoves.append(1);
+
+    GameBoard testUp = gameBoard;
+    if (testUp.moveUp()) possibleMoves.append(2);
+
+    GameBoard testDown = gameBoard;
+    if (testDown.moveDown()) possibleMoves.append(3);
+
+    if (possibleMoves.isEmpty())
+    {
+        checkGameState();
+        return;
+    }
+
+    int direction = possibleMoves[std::rand() % possibleMoves.size()];
+
+    bool moved = false;
+
+    if (direction == 0)
+        moved = gameBoard.moveLeft();
+    else if (direction == 1)
+        moved = gameBoard.moveRight();
+    else if (direction == 2)
+        moved = gameBoard.moveUp();
+    else if (direction == 3)
+        moved = gameBoard.moveDown();
+
+    if (moved)
+    {
+        updateBoardDisplay();
+        checkGameState();
+    }
+
+    restartTimer();
+}
+
+void MainWindow::restartTimer()
+{
+    if (hardMode && !gameEnded)
+    {
+        hardTimer->start();
+    }
+    else
+    {
+        hardTimer->stop();
+    }
+}
+
+void MainWindow::checkGameState()
+{
+    if (gameBoard.hasWon())
+    {
+        gameEnded = true;
+        hardTimer->stop();
+        QMessageBox::information(this, "You Win!", "You reached 2048!");
+    }
+    else if (gameBoard.isGameOver())
+    {
+        gameEnded = true;
+        hardTimer->stop();
+        QMessageBox::information(this, "Game Over", "No more moves available!");
     }
 }

@@ -893,7 +893,11 @@ CMakeFiles/2048.dir/src/mainwindow.cpp.o: \
   /Users/cernoztan/Qt/6.11.1/macos/lib/QtGui.framework/Headers/qinputmethod.h \
   /Users/cernoztan/Qt/6.11.1/macos/lib/QtCore.framework/Headers/qlocale.h \
   /Users/cernoztan/Qt/6.11.1/macos/lib/QtGui.framework/Headers/qguiapplication_platform.h \
+  /Users/cernoztan/Qt/6.11.1/macos/lib/QtCore.framework/Headers/QTimer \
+  /Users/cernoztan/Qt/6.11.1/macos/lib/QtCore.framework/Headers/qtimer.h \
   /Users/cernoztan/2048-2023400288-2023400216/src/gameboard.h \
+  /Users/cernoztan/Qt/6.11.1/macos/lib/QtCore.framework/Headers/QVector \
+  /Users/cernoztan/Qt/6.11.1/macos/lib/QtCore.framework/Headers/qvector.h \
   /Users/cernoztan/Qt/6.11.1/macos/lib/QtWidgets.framework/Headers/QGridLayout \
   /Users/cernoztan/Qt/6.11.1/macos/lib/QtWidgets.framework/Headers/qgridlayout.h \
   /Users/cernoztan/Qt/6.11.1/macos/lib/QtWidgets.framework/Headers/qlayout.h \
@@ -905,4 +909,8 @@ CMakeFiles/2048.dir/src/mainwindow.cpp.o: \
   /Users/cernoztan/Qt/6.11.1/macos/lib/QtWidgets.framework/Headers/qabstractbutton.h \
   /Users/cernoztan/Qt/6.11.1/macos/lib/QtCore.framework/Headers/QString \
   /Users/cernoztan/Qt/6.11.1/macos/lib/QtWidgets.framework/Headers/QVBoxLayout \
-  /Users/cernoztan/Qt/6.11.1/macos/lib/QtGui.framework/Headers/QFont
+  /Users/cernoztan/Qt/6.11.1/macos/lib/QtGui.framework/Headers/QFont \
+  /Users/cernoztan/Qt/6.11.1/macos/lib/QtWidgets.framework/Headers/QMessageBox \
+  /Users/cernoztan/Qt/6.11.1/macos/lib/QtWidgets.framework/Headers/qmessagebox.h \
+  /Users/cernoztan/Qt/6.11.1/macos/lib/QtWidgets.framework/Headers/qdialog.h \
+  /Users/cernoztan/Qt/6.11.1/macos/lib/QtWidgets.framework/Headers/qdialogbuttonbox.h

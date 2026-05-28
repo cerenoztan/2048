@@ -8,6 +8,7 @@ int main(int argc, char *argv[])
     app.setApplicationName("Assignment 3 Spring 26 Template");
     app.setOrganizationName("CMPE230");
 
+    //starts the main game window
     MainWindow window;
     window.show();
 

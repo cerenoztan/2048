@@ -895,4 +895,6 @@ CMakeFiles/2048.dir/src/main.cpp.o: \
   /Users/cernoztan/Qt/6.11.1/macos/lib/QtCore.framework/Headers/QSizeF \
   /Users/cernoztan/Qt/6.11.1/macos/lib/QtGui.framework/Headers/QTransform \
   /Users/cernoztan/Qt/6.11.1/macos/lib/QtGui.framework/Headers/qscreen_platform.h \
+  /Users/cernoztan/Qt/6.11.1/macos/lib/QtCore.framework/Headers/QTimer \
+  /Users/cernoztan/Qt/6.11.1/macos/lib/QtCore.framework/Headers/qtimer.h \
   /Users/cernoztan/2048-2023400288-2023400216/src/gameboard.h
