@@ -1,0 +1,14 @@
+.DS_Store
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.out
+*.dSYM/
+*.user
+.vscode/
+.idea/
+*.aux
+*.log
+*.synctex.gz
