@@ -1,23 +1,12 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/5cKAklIT)
-# Assignment 3 Spring 2026: 2048
+# 2048
 
-This directory contains a simple Qt Widgets template app:
+A desktop implementation of the classic 2048 puzzle game, developed in C++ using Qt6.
 
-- a window title
-- a title label in the UI
-- a sample button
-- a message box that appears when the button is clicked
+## Features
 
-## Build and run
+- Three game modes: Normal, Unlimited, and Hard
+- Score and best score tracking
+- Undo and restart functionality
+- Keyboard controls
+- Graphical user interface
 
-```bash
-cmake -S . -B build
-cmake --build build
-./build/2048
-```
-
-You can also use the verification script:
-
-```bash
-./scripts/verify_build.sh
-```
